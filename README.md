@@ -1,7 +1,7 @@
 # tokens.remypost.me
 
 How many tokens I use: Claude Code (cloud) and the local models Ollama runs on the same Mac, plus Max 5x plan
-limits, published twice a day. Live at **https://tokens.remypost.me** (staging: https://tokens.remy-post.duckdns.org).
+limits, published twice a day. Live at **https://tokens.personal.remypost.me** (staging: https://tokens.remy-post.duckdns.org).
 
 A **Cloud / Local / All** switch at the top re-scopes every section. It opens on Cloud; `?view=local` and
 `?view=all` link straight to the others. The switch only appears once the data has a `local` block.
@@ -28,7 +28,7 @@ Claude Code status line ───────┘   (00:00, 12:00 launchd)       
                                                                                    ▼
 apps/tokens (Preact) ── deploy.sh ── tarball ── ssh ─▶ ~/bin/publish-tokens ─▶ ~/sites/tokens/current
                                                                                    │
-                                                          https://tokens.remypost.me ◀┘  (static, no server code)
+                                                          https://tokens.personal.remypost.me ◀┘  (static, no server code)
 ```
 
 - **Counts** come from Claude Code's own transcripts. Each API response is written once per content block, so the
@@ -81,7 +81,7 @@ dark. Each card is a size container, so it adapts to its own width, not the wind
 |---|---|---|---|
 | dev | http://localhost:5174 | `public/data/usage.json` from your logs | `node scripts/export-usage.mjs` |
 | staging | https://tokens.remy-post.duckdns.org | same release and data as prod | `scripts/deploy.sh`, `ship.sh` |
-| prod | https://tokens.remypost.me | `~/sites/tokens/current` + `~/sites/tokens/data` | same |
+| prod | https://tokens.personal.remypost.me | `~/sites/tokens/current` + `~/sites/tokens/data` | same |
 
 Both hostnames share one Caddy block (`import tokens`), so staging is always exactly what prod serves.
 `tokens.remypost.me` goes live as soon as its DNS record exists (see below); Caddy issues the certificate itself.
@@ -91,7 +91,7 @@ Both hostnames share one Caddy block (`import tokens`), so staging is always exa
 | `TOKENS_HOST` | env / `scripts/env.sh` | `ubuntu@40.233.100.237` |
 | `TOKENS_KEY` | env / `scripts/env.sh` | SSH key, default `~/.ssh/oci_n8n` |
 | `TOKENS_STATE_DIR` | env | `~/.local/state/remypost-tokens` (history, limits, ship.log) |
-| `TOKENS_URL` | env / `scripts/env.sh` | page `deploy.sh` checks, default `https://tokens.remypost.me` |
+| `TOKENS_URL` | env / `scripts/env.sh` | page `deploy.sh` checks, default `https://tokens.personal.remypost.me` |
 | `TOKENS_OLLAMA_LOGS` | env | `~/.ollama/logs` |
 | `TOKENS_TZ`, `TOKENS_PLAN` | env | `America/Toronto`, `Max 5x` |
 

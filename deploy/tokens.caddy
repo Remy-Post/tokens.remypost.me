@@ -42,7 +42,7 @@
 	}
 }
 
-tokens.remypost.me {
+tokens.personal.remypost.me {
 	import tokens
 }
 
