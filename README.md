@@ -110,7 +110,7 @@ Both hostnames share one Caddy block (`import tokens`), so staging is always exa
 Caddy container, and restores the previous file if validation fails. The last three Caddyfiles are kept as
 `Caddyfile.bak-tokens-*`. Five releases are kept.
 
-**DNS (Namecheap → Advanced DNS):** add an `A` record, host `tokens`, value `40.233.100.237`.
+**DNS (Namecheap → Advanced DNS):** add an `A` record, host `tokens.personal`, value `40.233.100.237`.
 
 ## Bots
 
